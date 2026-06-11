@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KWP Energia Solar | Especialistas em Economia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brandBlue: '#0a192f',    /* Azul Escuro (Textos e Base) */
+                        brandLightBlue: '#1e293b',
+                        brandYellow: '#ea580c',  /* Amarelo Sol (Destaques) */
+                        brandAccent: '#f5f5f5', /* Cinza Claro para fundos claros */
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        /* Fundo da Hero com Gradiente Azul Escuro */
+        .hero-bg {
+            background: linear-gradient(to right, rgba(10, 25, 47, 0.95), rgba(10, 25, 47, 0.8)), url('https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+
+        /* Efeito de Vidro (Glassmorphism) para o Header */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Ocultar barra de rolagem no carrossel nativo */
+        .hide-scroll-bar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scroll-bar::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Botão WhatsApp Pulsante */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50px;
+            padding: 15px 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            box-shadow: 0 10px 20px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            transition: all 0.3s;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.05);
+            background-color: #128C7E;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+    </style>
+</head>
+<body class="font-sans text-brandBlue bg-brandAccent overflow-x-hidden pt-28">
+
+    <header class="glass-header fixed w-full z-50 top-0 transition-all duration-300 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            
+            <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                <img src="image_7" alt="Logotipo KWP" class="w-12 h-12 rounded-full shadow-md">
+                <div class="leading-tight">
+                    <span class="text-2xl font-black text-brandBlue tracking-tight block">KWP</span>
+                    <span class="text-[10px] text-gray-500 font-bold uppercase tracking-widest leading-none">Energia Solar</span>
+                </div>
+            </div>
+            <a href="#simular" class="hidden md:flex bg-brandBlue hover:bg-slate-800 text-white font-bold py-3 px-8 rounded-md transition duration-300 shadow-md">
+                Falar com Especialista
+            </a>
+        </div>
+    </header>
+
+    <section class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center">
+            <div class="w-full md:w-2/3 text-center md:text-left" data-aos="fade-right" data-aos-duration="1000">
+                <div class="inline-block bg-brandYellow/90 text-white font-bold px-4 py-1 rounded-full text-sm mb-6">
+                    <i class="fa-solid fa-bolt mr-2"></i>Sua conta de luz reduzida em até 95%
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6">
+                    Produza sua própria energia e <br>
+                    <span class="text-brandYellow">zere a inflação na conta de luz.</span>
+                </h1>
+                <p class="text-lg md:text-xl text-gray-200 mb-8 max-w-xl mx-auto md:mx-0 font-light leading-relaxed">
+                    A KWP Energia Solar entrega projetos de engenharia fotovoltaica de alto padrão. Dimensione seu sistema com especialistas e economize até 95% todos os meses.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#simular" class="bg-brandYellow hover:bg-orange-600 text-white font-black py-4 px-8 rounded-md text-lg transition duration-300 shadow-lg hover:scale-105 flex items-center justify-center gap-2">
+                        Simular Projeto Agora <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-12 bg-white relative -mt-10 mx-4 md:mx-auto container max-w-5xl rounded-2xl shadow-xl z-20" data-aos="fade-up">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-gray-200">
+            <div class="p-4">
+                <i class="fa-solid fa-solar-panel text-3xl text-brandYellow mb-2"></i>
+                <h3 class="text-4xl font-black text-brandBlue mb-1"><span class="counter" data-target="500">0</span>+</h3>
+                <p class="text-gray-500 font-semibold">Sistemas Instalados</p>
+            </div>
+            <div class="p-4">
+                <i class="fa-solid fa-piggy-bank text-3xl text-brandYellow mb-2"></i>
+                <h3 class="text-4xl font-black text-brandBlue mb-1">R$ <span class="counter" data-target="2">0</span>M+</h3>
+                <p class="text-gray-500 font-semibold">Economizados pelos Clientes</p>
+            </div>
+            <div class="p-4">
+                <i class="fa-solid fa-leaf text-3xl text-brandYellow mb-2"></i>
+                <h3 class="text-4xl font-black text-brandBlue mb-1">100%</h3>
+                <p class="text-gray-500 font-semibold">Energia Limpa e Sustentável</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="diferenciais" class="py-24 bg-brandAccent">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-black text-brandBlue">Nossa Expertise Dinâmica</h2>
+                <div class="w-24 h-1 bg-brandYellow mx-auto mt-4"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 text-center border border-slate-100 rounded-lg p-8 bg-white shadow-lg">
+                <div class="p-4 flex flex-col items-center hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="100">
+                    <i class="fa-solid fa-ruler-combined text-5xl text-brandYellow mb-4"></i>
+                    <h3 class="font-bold text-brandBlue mb-1">Dimensionamento Preciso</h3>
+                    <p class="text-sm text-gray-500">Projetos em kWp sob medida para o seu consumo.</p>
+                </div>
+                <div class="p-4 flex flex-col items-center hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="200">
+                    <i class="fa-solid fa-shield-halved text-5xl text-brandYellow mb-4"></i>
+                    <h3 class="font-bold text-brandBlue mb-1">Equipamentos Tier 1</h3>
+                    <p class="text-sm text-gray-500">As melhores e mais eficientes placas do mercado mundial.</p>
+                </div>
+                <div class="p-4 flex flex-col items-center hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="300">
+                    <i class="fa-solid fa-helmet-safety text-5xl text-brandYellow mb-4"></i>
+                    <h3 class="font-bold text-brandBlue mb-1">Equipe Técnica Própria</h3>
+                    <p class="text-sm text-gray-500">Instalação segura e dentro das normas da concessionária.</p>
+                </div>
+                <div class="p-4 flex flex-col items-center hover:-translate-y-2 transition-transform duration-300" data-aos="fade-up" data-aos-delay="400">
+                    <i class="fa-solid fa-handshake-simple text-5xl text-brandYellow mb-4"></i>
+                    <h3 class="font-bold text-brandBlue mb-1">Assessoria Completa</h3>
+                    <p class="text-sm text-gray-500">Cuidamos de toda a burocracia do início ao fim.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="avaliacoes" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-in">
+                <h2 class="text-3xl font-black text-brandBlue">A confiança de quem já produz a própria energia</h2>
+                
+                <div class="inline-flex flex-row items-center justify-center gap-4 bg-slate-800 px-6 py-3 rounded-xl border border-white/10 text-left max-w-full shadow-lg mt-6">
+                    <span class="text-4xl font-extrabold text-white leading-none">5.0</span>
+                    <div class="text-brandYellow text-lg tracking-tight whitespace-nowrap">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <div class="leading-tight border-l border-white/20 pl-4">
+                        <p class="font-bold text-white text-sm md:text-base">Mais de 50 avaliações</p>
+                        <p class="text-slate-400 text-xs">Baseado em avaliações do Google</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex overflow-x-auto hide-scroll-bar snap-x snap-mandatory gap-6 pb-8 pt-4 -mx-6 px-6" data-aos="fade-up">
+                
+                <div class="snap-center shrink-0 w-80 md:w-96 bg-white text-gray-800 p-6 rounded-2xl shadow-xl border-t-4 border-brandYellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl">JC</div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue leading-tight">João Carlos</h4>
+                                <p class="text-xs text-gray-500">Há 2 semanas</p>
+                            </div>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-6 h-6">
+                    </div>
+                    <div class="text-brandYellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"Atendimento excelente! Instalaram os painéis em casa em menos de 3 dias. Minha conta baixou de R$ 850 para R$ 50 (taxa mínima). Recomendo muito o serviço da equipe!"</p>
+                </div>
+
+                <div class="snap-center shrink-0 w-80 md:w-96 bg-white text-gray-800 p-6 rounded-2xl shadow-xl border-t-4 border-brandYellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-emerald-600 text-white rounded-full flex items-center justify-center font-bold text-xl">CM</div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue leading-tight">Clínica MedVida</h4>
+                                <p class="text-xs text-gray-500">Há 2 meses</p>
+                            </div>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-6 h-6">
+                    </div>
+                    <div class="text-brandYellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"A economia com o ar-condicionado pagou a parcela do financiamento no primeiro mês. Empresa de extrema confiança."</p>
+                </div>
+
+                <div class="snap-center shrink-0 w-80 md:w-96 bg-white text-gray-800 p-6 rounded-2xl shadow-xl border-t-4 border-brandYellow">
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold text-xl">LM</div>
+                            <div>
+                                <h4 class="font-bold text-brandBlue leading-tight">Luciana Moura</h4>
+                                <p class="text-xs text-gray-500">Há 3 meses</p>
+                            </div>
+                        </div>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/c/c1/Google_%22G%22_logo.svg" alt="Google" class="w-6 h-6">
+                    </div>
+                    <div class="text-brandYellow text-sm mb-3">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed">"Cuidaram de toda a aprovação junto à concessionária. O aplicativo no celular pra ver a geração de energia é muito fácil de usar. Melhor investimento que fizemos."</p>
+                </div>
+            </div>
+            
+            <div class="text-center mt-6">
+                <p class="text-sm text-slate-400"><i class="fa-solid fa-arrows-left-right mr-2"></i>Deslize para ver mais depoimentos</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-20 bg-brandAccent">
+        <div class="container mx-auto px-6 max-w-4xl">
+            <div class="text-center mb-12" data-aos="fade-in">
+                <h2 class="text-3xl font-bold text-brandBlue">Dúvidas Frequentes</h2>
+                <div class="w-24 h-1 bg-brandYellow mx-auto mt-4"></div>
+            </div>
+            
+            <div class="space-y-4" data-aos="fade-up">
+                <details class="group bg-white border border-slate-100 p-6 rounded-xl cursor-pointer shadow-sm">
+                    <summary class="font-bold text-brandBlue text-lg flex justify-between items-center">
+                        A energia solar funciona em dias nublados ou chuvosos?
+                        <span class="transition group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brandYellow"></i>
+                        </span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed">Sim! Os painéis solares geram energia a partir da claridade (irradiação solar), e não apenas do calor. Mesmo em dias nublados, o seu sistema continuará gerando energia.</p>
+                </details>
+
+                <details class="group bg-white border border-slate-100 p-6 rounded-xl cursor-pointer shadow-sm">
+                    <summary class="font-bold text-brandBlue text-lg flex justify-between items-center">
+                        Em quanto tempo o investimento se paga?
+                        <span class="transition group-open:rotate-180">
+                            <i class="fa-solid fa-chevron-down text-brandYellow"></i>
+                        </span>
+                    </summary>
+                    <p class="text-gray-600 mt-4 leading-relaxed">O tempo médio de retorno do investimento (Payback) no Brasil varia de 3 a 5 anos. Considerando que as placas duram mais de 25 anos, você terá décadas de energia barata.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brandBlue text-white py-16 border-t-8 border-brandYellow">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 text-sm">
+            
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <img src="image_7" alt="Logotipo KWP" class="w-12 h-12 rounded-full p-1 bg-white shadow-md">
+                    <div class="leading-tight">
+                        <span class="text-2xl font-black text-white tracking-tight block">KWP</span>
+                        <span class="text-[10px] text-slate-300 font-bold uppercase tracking-widest leading-none">Energia Solar</span>
+                    </div>
+                </div>
+                <p class="text-slate-400 leading-relaxed mb-4">Líderes em soluções de engenharia fotovoltaica em Fortaleza. Transição energética segura para você.</p>
+                <div class="w-24 h-1 bg-brandYellow"></div>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-lg mb-6 border-l-4 border-brandYellow pl-3">Atendimento</h4>
+                <ul class="space-y-4 text-slate-300">
+                    <li class="flex gap-2"><i class="fa-solid fa-phone text-brandYellow mt-1"></i> +55 85 99999-9999</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-envelope text-brandYellow mt-1"></i> contato@kwpenergia.com</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-location-dot text-brandYellow mt-1"></i> Fortaleza, Ceará</li>
+                    <li class="flex gap-2"><i class="fa-solid fa-clock text-brandYellow mt-1"></i> Seg - Sex: 8h às 18h</li>
+                </ul>
+            </div>
+            
+            <div>
+                <h4 class="font-bold text-lg mb-6 border-l-4 border-brandYellow pl-3">Destaques</h4>
+                <ul class="space-y-3 text-slate-300 font-medium">
+                    <li><a href="#diferenciais" class="hover:text-brandYellow transition">Nossa Expertise</a></li>
+                    <li><a href="#avaliacoes" class="hover:text-brandYellow transition">Provas Sociais</a></li>
+                    <li><a href="#faq" class="hover:text-brandYellow transition">FAQ - Dúvidas</a></li>
+                    <li><a href="#simular" class="hover:text-brandYellow transition">Falar com Especialista</a></li>
+                </ul>
+            </div>
+            
+            <div class="md:text-right">
+                <h4 class="font-bold text-lg mb-6 border-l-4 border-white pl-3 md:pl-0 md:pr-3">Siga o Especialista</h4>
+                <div class="flex md:justify-end gap-4 mb-4">
+                    <a href="https://www.instagram.com/kwp_energia" target="_blank" class="w-12 h-12 rounded-full bg-slate-800 flex items-center justify-center hover:bg-brandYellow transition duration-300 text-xl shadow-lg"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+                <p class="text-slate-400">@kwp_energia_solar</p>
+            </div>
+        </div>
+        
+        <div class="container mx-auto px-6 mt-12 pt-12 border-t border-slate-800 text-center text-slate-500 text-xs">
+            © 2026 KWP Energia Solar. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5585999999999?text=Olá!%20Estou%20no%20site%20da%20KWP%20Energia.%20Gostaria%20de%20solicitar%20uma%20simulação%20gratuita!" target="_blank" class="whatsapp-float" id="simular">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span>Simular Agora</span>
+    </a>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Inicializa as animações de rolagem (AOS)
+        AOS.init({
+            once: true, // Animação ocorre apenas uma vez
+            offset: 50, // Gatilho começa um pouco antes do elemento chegar na tela
+            duration: 800 // Duração suave
+        });
+
+        // Script para a animação dos Contadores (Skills)
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; // Quanto menor, mais rápido
+
+        counters.forEach(counter => {
+            const updateCount = () => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(updateCount, 15);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+            
+            // Só roda o número quando o cliente chega com a tela nele (Performance e Efeito UAU)
+            const observer = new IntersectionObserver((entries) => {
+                if(entries[0].isIntersecting){
+                    updateCount();
+                    observer.disconnect();
+                }
+            });
+            observer.observe(counter);
+        });
+    </script>
+</body>
+</html>
